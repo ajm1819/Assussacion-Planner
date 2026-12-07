@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assussacion Party 2027 — January Party Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --aqua: #85CED1;
+      --aqua-deep: #55AEB3;
+      --slate: #17343B;
+      --slate-soft: #43626A;
+      --mist: #D8EEED;
+      --paper: #F4F7F5;
+      --card: #FFFFFF;
+      --border: #CBE2E1;
+      --ok-bg: #DCF2E8;
+      --ok-fg: #145339;
+      --warn-bg: #FFF0D9;
+      --warn-fg: #7A4900;
+      --no-bg: #FDE4E1;
+      --no-fg: #842019;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #E3F3F2 0%, var(--paper) 280px, var(--paper) 100%);
+      color: var(--slate);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--aqua) 0%, #9AD9DC 55%, var(--mist) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 30px rgba(23, 52, 59, 0.08);
+      margin-bottom: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--slate);
+      border: 1px solid rgba(23, 52, 59, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--aqua);
+      border: 1.5px solid var(--slate);
+      display: inline-block;
+    }
+
+    .sync-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #D97706;
+      display: inline-block;
+    }
+
+    .sync-dot.live {
+      background: #16A34A;
+    }
+
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      margin: 0 0 6px;
+      color: var(--slate);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--slate);
+      font-size: 0.98rem;
+      opacity: 0.92;
+    }
+
+    .controls-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(23, 52, 59, 0.04);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-soft);
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--slate);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(133, 206, 209, 0.45);
+    }
+
+    select:disabled, input:disabled {
+      background: #EDF2F1;
+      color: #6B8288;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--slate);
+      background: var(--slate);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.08s, opacity 0.15s, background 0.15s;
+    }
+
+    button:hover { opacity: 0.92; }
+    button:active { transform: translateY(1px); }
+
+    button.secondary {
+      background: var(--mist);
+      color: var(--slate);
+      border-color: var(--border);
+    }
+
+    button.aqua-btn {
+      background: var(--aqua);
+      color: var(--slate);
+      border-color: var(--slate);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--slate-soft);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow-x: auto;
+      box-shadow: 0 8px 24px rgba(23, 52, 59, 0.05);
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    thead th {
+      background: var(--slate);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 14px 14px;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #F9FCFC;
+    }
+
+    tbody tr.my-row {
+      background: #E4F5F4 !important;
+      outline: 2px solid var(--aqua-deep);
+      outline-offset: -2px;
+    }
+
+    tbody td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #E5F0EF;
+      vertical-align: middle;
+    }
+
+    .guest-name {
+      font-weight: 700;
+      color: var(--slate);
+    }
+
+    .me-tag {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--aqua);
+      color: var(--slate);
+      padding: 2px 7px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    .color-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-preview {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(23, 52, 59, 0.25);
+      flex-shrink: 0;
+      background: transparent;
+    }
+
+    .pill-select.status-yes { background: var(--ok-bg); color: var(--ok-fg); font-weight: 600; }
+    .pill-select.status-no { background: var(--no-bg); color: var(--no-fg); font-weight: 600; }
+    .pill-select.status-paid { background: var(--ok-bg); color: var(--ok-fg); font-weight: 600; }
+    .pill-select.status-unpaid { background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+
+    .notes-card {
+      background: var(--mist);
+      border: 1.5px solid var(--aqua);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(23, 52, 59, 0.05);
+    }
+
+    .notes-card h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      color: var(--slate);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .note-item {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .note-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-soft);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .note-value {
+      font-weight: 600;
+      color: var(--slate);
+      word-break: break-word;
+    }
+
+    .note-value a {
+      color: #0E5A63;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--slate);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(23, 52, 59, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .admin-panel {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(23, 52, 59, 0.25);
+      display: none;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .edit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .helper-note {
+      font-size: 12.5px;
+      color: var(--slate-soft);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="btn-row">
+          <span class="badge"><span class="swatch-dot"></span> Pantone Aqua Flash (2027)</span>
+          <span class="badge" id="syncBadge"><span class="sync-dot" id="syncDot"></span> <span id="syncText">Local Preview Mode</span></span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="aqua-btn" id="copyLinkBtn">Copy Share Link</button>
+          <button type="button" class="secondary" id="refreshBtn">Sync Now</button>
+          <button type="button" class="secondary" id="roleToggleBtn">Switch to Ashlee Admin</button>
+        </div>
+      </div>
+      <h1>Assussacion Party 2027</h1>
+      <p class="subtitle">January Party Organizer &amp; Guest Tracker — Select your name to log your attendance, gift color, and food to bring.</p>
+    </header>
+
+    <section class="controls-bar">
+      <div class="field-group">
+        <label for="guestPicker">I am (Select Your Name)</label>
+        <select id="guestPicker">
+          <option value=""></option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="filterAttendance">Filter by Attendance</label>
+        <select id="filterAttendance">
+          <option value="ALL">All Guests (13)</option>
+          <option value="">Blank / Unselected</option>
+          <option value="Will attend">Will attend</option>
+          <option value="Will not attend">Will not attend</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Current Role &amp; Export</label>
+        <div class="btn-row">
+          <span class="badge" id="roleBadge">Guest Mode</span>
+          <button type="button" class="secondary" id="exportCsvBtn">Export CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" id="statsBar"></section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Attendance</th>
+            <th>Color of gifts</th>
+            <th>Food to bring</th>
+            <th>Contribution</th>
+          </tr>
+        </thead>
+        <tbody id="guestTableBody"></tbody>
+      </table>
+    </section>
+
+    <section class="notes-card">
+      <h2>Event Details &amp; Notes</h2>
+      <div class="notes-grid" id="notesDisplay"></div>
+
+      <div class="admin-panel" id="adminNotesEditor">
+        <div class="edit-grid">
+          <div class="field-group">
+            <label for="noteAttire">Attire</label>
+            <input type="text" id="noteAttire" />
+          </div>
+          <div class="field-group">
+            <label for="noteHost">Host</label>
+            <input type="text" id="noteHost" />
+          </div>
+          <div class="field-group">
+            <label for="noteGameMaster">Game master</label>
+            <input type="text" id="noteGameMaster" />
+          </div>
+          <div class="field-group">
+            <label for="noteAirbnb">Contribution for AirBNB</label>
+            <input type="text" id="noteAirbnb" />
+          </div>
+          <div class="field-group">
+            <label for="noteCheckin">Time of Check-in</label>
+            <input type="text" id="noteCheckin" />
+          </div>
+          <div class="field-group">
+            <label for="noteLocationName">Location Name</label>
+            <input type="text" id="noteLocationName" />
+          </div>
+          <div class="field-group">
+            <label for="noteLocationUrl">Google Maps Link</label>
+            <input type="text" id="noteLocationUrl" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="saveNotesBtn">Save Event Details</button>
+          <button type="button" class="secondary" id="resetAllBtn">Reset All Blank Selections</button>
+        </div>
+      </div>
+
+      <p class="helper-note">
+        <strong>Live Sync Setup:</strong> Add your free Supabase Project URL and Publishable/Anon Key in the <code>SUPABASE_CONFIG</code> block below so all 13 guests share one live synced planner across devices.
+      </p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. FREE CLOUD DATABASE CONFIG (Supabase)
+    // Create a free project at https://supabase.com, create a table named
+    // `party_planner` with columns: id (text, primary key), payload (jsonb),
+    // and replace the two strings below with your Project URL and anon key.
+    // =========================================================================
+    const SUPABASE_CONFIG = {
+  url: "https://rzbsdgyqyebzyyptnuee.supabase.co",
+  anonKey: "PASTE_FULL_PUBLISHABLE_KEY_HERE",
+  table: "party_planner",
+  rowId: "assussacion-party-2027"
+};
+
+    const STORAGE_KEY = "assussacion_party_2027_aqua_v1";
+    const ADMIN_PIN = "1819";
+
+    const GUEST_NAMES = [
+      "Kharmela", "Camille", "Hazel", "Gab", "Feona", "Leslie",
+      "Evan", "Marielle", "Kyla", "Nikka", "Ashlee", "Psyche", "Alex"
+    ];
+
+    const COLORS_20 = [
+      { name: "Red", hex: "#E5484D" },
+      { name: "Blue", hex: "#2563EB" },
+      { name: "Green", hex: "#16A34A" },
+      { name: "Yellow", hex: "#EAB308" },
+      { name: "Orange", hex: "#F97316" },
+      { name: "Purple", hex: "#9333EA" },
+      { name: "Pink", hex: "#EC4899" },
+      { name: "Black", hex: "#1F2937" },
+      { name: "White", hex: "#FFFFFF" },
+      { name: "Gray", hex: "#9CA3AF" },
+      { name: "Brown", hex: "#8B5A2B" },
+      { name: "Beige", hex: "#E6D5B8" },
+      { name: "Navy Blue", hex: "#1E3A8A" },
+      { name: "Teal", hex: "#0D9488" },
+      { name: "Mint Green", hex: "#6EE7B7" },
+      { name: "Lavender", hex: "#C4B5FD" },
+      { name: "Coral", hex: "#FF7F6A" },
+      { name: "Gold", hex: "#D4AF37" },
+      { name: "Silver", hex: "#CBD5E1" },
+      { name: "Maroon", hex: "#7F1D1D" }
+    ];
+
+    const DEFAULT_STATE = {
+      guests: GUEST_NAMES.map((name) => ({
+        name,
+        attendance: "",
+        giftColor: "",
+        food: "",
+        contribution: ""
+      })),
+      notes: {
+        attire: "Pantone Aqua Flash (2027)",
+        host: "Hazel",
+        gameMaster: "Ashlee",
+        locationName: "Apateu – The hidden villa (18 Rizal St, Old Albay District, Legazpi City, Albay)",
+        locationUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJUfokKwADoTMR9GinV0f2sNM",
+        airbnbContribution: "TBD",
+        checkinTime: "TBD"
+      }
+    };
+
+    let state = loadLocalState();
+    let isAdmin = false;
+    let selectedGuestName = "";
+
+    function isSupabaseConfigured() {
+      return (
+        SUPABASE_CONFIG.url &&
+        SUPABASE_CONFIG.anonKey &&
+        !SUPABASE_CONFIG.url.includes("YOUR_SUPABASE_") &&
+        !SUPABASE_CONFIG.anonKey.includes("YOUR_SUPABASE_")
+      );
+    }
+
+    function setSyncStatus(live, label) {
+      const dot = document.getElementById("syncDot");
+      const text = document.getElementById("syncText");
+      dot.classList.toggle("live", Boolean(live));
+      text.textContent = label;
+    }
+
+    function normalizeState(raw) {
+      const mapByName = new Map(
+        Array.isArray(raw?.guests) ? raw.guests.map((g) => [g.name, g]) : []
+      );
+      const mergedGuests = GUEST_NAMES.map((name) => {
+        const existing = mapByName.get(name) || {};
+        return {
+          name,
+          attendance: existing.attendance || "",
+          giftColor: existing.giftColor || "",
+          food: existing.food || "",
+          contribution: existing.contribution || ""
+        };
+      });
+
+      return {
+        guests: mergedGuests,
+        notes: { ...DEFAULT_STATE.notes, ...(raw?.notes || {}) }
+      };
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return normalizeState(DEFAULT_STATE);
+        return normalizeState(JSON.parse(raw));
+      } catch {
+        return normalizeState(DEFAULT_STATE);
+      }
+    }
+
+    function saveLocalState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    async function pullFromCloud() {
+      if (!isSupabaseConfigured()) {
+        setSyncStatus(false, "Local Preview Mode");
+        return;
+      }
+      try {
+        const endpoint = `${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}?id=eq.${encodeURIComponent(SUPABASE_CONFIG.rowId)}&select=payload`;
+        const res = await fetch(endpoint, {
+          headers: {
+            apikey: SUPABASE_CONFIG.anonKey,
+            Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`
+          }
+        });
+        if (!res.ok) throw new Error("Failed to fetch cloud state");
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+          state = normalizeState(rows[0].payload);
+          saveLocalState();
+          renderStats();
+          renderTable();
+          renderNotes();
+        } else {
+          await pushToCloud();
+        }
+        setSyncStatus(true, "Synced with Database");
+      } catch {
+        setSyncStatus(false, "Offline / Sync Error");
+      }
+    }
+
+    async function pushToCloud() {
+      saveLocalState();
+      if (!isSupabaseConfigured()) {
+        setSyncStatus(false, "Local Preview Mode");
+        return;
+      }
+      try {
+        const endpoint = `${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}?on_conflict=id`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_CONFIG.anonKey,
+            Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
+            Prefer: "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify([{ id: SUPABASE_CONFIG.rowId, payload: state }])
+        });
+        if (!res.ok) throw new Error("Failed to save to cloud");
+        setSyncStatus(true, "Synced with Database");
+      } catch {
+        setSyncStatus(false, "Saved Locally (Sync Pending)");
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function getColorHex(name) {
+      const found = COLORS_20.find((c) => c.name === name);
+      return found ? found.hex : "transparent";
+    }
+
+    function canEditRow(guestName) {
+      if (isAdmin) return true;
+      return Boolean(selectedGuestName) && selectedGuestName === guestName;
+    }
+
+    function renderGuestPicker() {
+      const picker = document.getElementById("guestPicker");
+      picker.innerHTML = `<option value=""></option>` + state.guests.map(
+        (g) => `<option value="${g.name}" ${g.name === selectedGuestName ? "selected" : ""}>${g.name}</option>`
+      ).join("");
+    }
+
+    function renderStats() {
+      const total = state.guests.length;
+      const attending = state.guests.filter((g) => g.attendance === "Will attend").length;
+      const declined = state.guests.filter((g) => g.attendance === "Will not attend").length;
+      const paid = state.guests.filter((g) => g.contribution === "Paid").length;
+
+      document.getElementById("statsBar").innerHTML = `
+        <div class="stat-card"><div class="stat-label">Total Guests</div><div class="stat-val">${total}</div></div>
+        <div class="stat-card"><div class="stat-label">Will Attend</div><div class="stat-val">${attending}</div></div>
+        <div class="stat-card"><div class="stat-label">Will Not Attend</div><div class="stat-val">${declined}</div></div>
+        <div class="stat-card"><div class="stat-label">Paid Contribution</div><div class="stat-val">${paid} / ${total}</div></div>
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("guestTableBody");
+      const filter = document.getElementById("filterAttendance").value;
+      tbody.innerHTML = "";
+
+      const filtered = state.guests.filter((g) => {
+        if (filter === "ALL") return true;
+        return g.attendance === filter;
+      });
+
+      filtered.forEach((guest) => {
+        const realIndex = state.guests.findIndex((item) => item.name === guest.name);
+        const editable = canEditRow(guest.name);
+        const isMe = !isAdmin && selectedGuestName === guest.name;
+
+        const tr = document.createElement("tr");
+        if (isMe) tr.classList.add("my-row");
+
+        const nameTd = document.createElement("td");
+        nameTd.innerHTML = `<span class="guest-name">${guest.name}</span>${isMe ? `<span class="me-tag">You</span>` : ""}`;
+        tr.appendChild(nameTd);
+
+        const attTd = document.createElement("td");
+        const attSelect = document.createElement("select");
+        attSelect.className = "pill-select";
+        if (guest.attendance === "Will attend") attSelect.classList.add("status-yes");
+        if (guest.attendance === "Will not attend") attSelect.classList.add("status-no");
+        attSelect.disabled = !editable;
+        attSelect.innerHTML = `
+          <option value=""></option>
+          <option value="Will attend">Will attend</option>
+          <option value="Will not attend">Will not attend</option>
+        `;
+        attSelect.value = guest.attendance || "";
+        attSelect.addEventListener("change", async (e) => {
+          state.guests[realIndex].attendance = e.target.value;
+          renderStats();
+          renderTable();
+          await pushToCloud();
+          showToast(`Updated ${guest.name}'s attendance`);
+        });
+        attTd.appendChild(attSelect);
+        tr.appendChild(attTd);
+
+        const colorTd = document.createElement("td");
+        const colorWrap = document.createElement("div");
+        colorWrap.className = "color-cell";
+
+        const swatch = document.createElement("span");
+        swatch.className = "color-preview";
+        swatch.style.background = getColorHex(guest.giftColor);
+
+        const colorSelect = document.createElement("select");
+        colorSelect.disabled = !editable;
+        colorSelect.innerHTML = `<option value=""></option>` + COLORS_20.map(
+          (c) => `<option value="${c.name}">${c.name}</option>`
+        ).join("");
+        colorSelect.value = guest.giftColor || "";
+        colorSelect.addEventListener("change", async (e) => {
+          state.guests[realIndex].giftColor = e.target.value;
+          swatch.style.background = getColorHex(e.target.value);
+          await pushToCloud();
+          showToast(`Updated ${guest.name}'s gift color`);
+        });
+
+        colorWrap.appendChild(swatch);
+        colorWrap.appendChild(colorSelect);
+        colorTd.appendChild(colorWrap);
+        tr.appendChild(colorTd);
+
+        const foodTd = document.createElement("td");
+        const foodInput = document.createElement("input");
+        foodInput.type = "text";
+        foodInput.placeholder = editable ? "Enter food to bring..." : "";
+        foodInput.value = guest.food || "";
+        foodInput.disabled = !editable;
+        foodInput.addEventListener("change", async (e) => {
+          state.guests[realIndex].food = e.target.value.trim();
+          await pushToCloud();
+          showToast(`Saved food for ${guest.name}`);
+        });
+        foodTd.appendChild(foodInput);
+        tr.appendChild(foodTd);
+
+        const contribTd = document.createElement("td");
+        const contribSelect = document.createElement("select");
+        contribSelect.className = "pill-select";
+        if (guest.contribution === "Paid") contribSelect.classList.add("status-paid");
+        if (guest.contribution === "Not yet paid") contribSelect.classList.add("status-unpaid");
+        contribSelect.disabled = !isAdmin;
+        contribSelect.innerHTML = `
+          <option value=""></option>
+          <option value="Not yet paid">Not yet paid</option>
+          <option value="Paid">Paid</option>
+        `;
+        contribSelect.value = guest.contribution || "";
+        contribSelect.addEventListener("change", async (e) => {
+          state.guests[realIndex].contribution = e.target.value;
+          renderStats();
+          renderTable();
+          await pushToCloud();
+          showToast(`Updated contribution for ${guest.name}`);
+        });
+        contribTd.appendChild(contribSelect);
+        tr.appendChild(contribTd);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderNotes() {
+      const n = state.notes;
+      const safeUrl = /^https?:\/\//i.test(n.locationUrl) ? n.locationUrl : "#";
+      document.getElementById("notesDisplay").innerHTML = `
+        <div class="note-item"><span class="note-label">Attire</span><span class="note-value">${escapeHtml(n.attire)}</span></div>
+        <div class="note-item"><span class="note-label">Host</span><span class="note-value">${escapeHtml(n.host)}</span></div>
+        <div class="note-item"><span class="note-label">Game master</span><span class="note-value">${escapeHtml(n.gameMaster)}</span></div>
+        <div class="note-item"><span class="note-label">Contribution for AirBNB</span><span class="note-value">${escapeHtml(n.airbnbContribution)}</span></div>
+        <div class="note-item"><span class="note-label">Time of Check-in</span><span class="note-value">${escapeHtml(n.checkinTime)}</span></div>
+        <div class="note-item"><span class="note-label">Location</span><span class="note-value"><a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.locationName)}</a></span></div>
+      `;
+
+      document.getElementById("noteAttire").value = n.attire;
+      document.getElementById("noteHost").value = n.host;
+      document.getElementById("noteGameMaster").value = n.gameMaster;
+      document.getElementById("noteAirbnb").value = n.airbnbContribution;
+      document.getElementById("noteCheckin").value = n.checkinTime;
+      document.getElementById("noteLocationName").value = n.locationName;
+      document.getElementById("noteLocationUrl").value = n.locationUrl;
+
+      document.getElementById("adminNotesEditor").classList.toggle("active", isAdmin);
+    }
+
+    function updateRoleUI() {
+      const badge = document.getElementById("roleBadge");
+      const btn = document.getElementById("roleToggleBtn");
+      if (isAdmin) {
+        badge.textContent = "Ashlee Admin Mode";
+        btn.textContent = "Exit Admin Mode";
+      } else {
+        badge.textContent = selectedGuestName ? `Guest Mode (${selectedGuestName})` : "Guest Mode";
+        btn.textContent = "Switch to Ashlee Admin";
+      }
+      renderTable();
+      renderNotes();
+    }
+
+    document.getElementById("guestPicker").addEventListener("change", (e) => {
+      selectedGuestName = e.target.value;
+      updateRoleUI();
+    });
+
+    document.getElementById("filterAttendance").addEventListener("change", renderTable);
+
+    document.getElementById("refreshBtn").addEventListener("click", async () => {
+      await pullFromCloud();
+      showToast("Refreshed planner data");
+    });
+
+    document.getElementById("roleToggleBtn").addEventListener("click", () => {
+      if (isAdmin) {
+        isAdmin = false;
+        updateRoleUI();
+        showToast("Switched to Guest Mode");
+        return;
+      }
+      const entered = prompt("Enter Ashlee Admin PIN:");
+      if (entered === null) return;
+      if (entered === ADMIN_PIN) {
+        isAdmin = true;
+        updateRoleUI();
+        showToast("Welcome, Ashlee! Admin controls unlocked.");
+      } else {
+        showToast("Incorrect PIN.");
+      }
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("Share link copied!");
+      } catch {
+        showToast("Copy the link from your browser address bar.");
+      }
+    });
+
+    document.getElementById("saveNotesBtn").addEventListener("click", async () => {
+      state.notes = {
+        attire: document.getElementById("noteAttire").value.trim() || DEFAULT_STATE.notes.attire,
+        host: document.getElementById("noteHost").value.trim() || DEFAULT_STATE.notes.host,
+        gameMaster: document.getElementById("noteGameMaster").value.trim() || DEFAULT_STATE.notes.gameMaster,
+        airbnbContribution: document.getElementById("noteAirbnb").value.trim() || "TBD",
+        checkinTime: document.getElementById("noteCheckin").value.trim() || "TBD",
+        locationName: document.getElementById("noteLocationName").value.trim() || DEFAULT_STATE.notes.locationName,
+        locationUrl: document.getElementById("noteLocationUrl").value.trim() || DEFAULT_STATE.notes.locationUrl
+      };
+      renderNotes();
+      await pushToCloud();
+      showToast("Event details saved!");
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", async () => {
+      if (!confirm("Reset all attendance, gift colors, food entries, and contributions to blank?")) return;
+      state.guests = normalizeState(DEFAULT_STATE).guests;
+      renderStats();
+      renderTable();
+      await pushToCloud();
+      showToast("All entries reset to blank.");
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = [["Name", "Attendance", "Color of gifts", "Food to bring", "Contribution"]];
+      state.guests.forEach((g) => {
+        rows.push([g.name, g.attendance, g.giftColor, g.food, g.contribution]);
+      });
+      const csv = rows.map((r) => r.map((cell) => `"${String(cell || "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "assussacion-party-2027.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported CSV!");
+    });
+
+    renderGuestPicker();
+    renderStats();
+    updateRoleUI();
+    pullFromCloud();
+    if (isSupabaseConfigured()) {
+      setInterval(pullFromCloud, 15000);
+    }
+  </script>
+</body>
+</html>
